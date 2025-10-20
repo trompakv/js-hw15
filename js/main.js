@@ -188,7 +188,9 @@ console.log(getNamesSortedByFriendsCount(users));
 
 const getSortedUniqueSkills = (users) => {
     return users
-        .flatMap((user) => user.skills)
+        .reduce((allSkills, user) => {
+            return allSkills.concat(user.skills);
+        }, [])
         .filter((v, i, arr) => arr.indexOf(v) === i)
         .sort();
 };
